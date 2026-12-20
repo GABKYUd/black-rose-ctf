@@ -1,0 +1,43 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Black Rose · BR-04</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#110e13;color:#eee7e6;font:17px/1.65 system-ui;max-width:880px;padding:5vw 20px}header{background:radial-gradient(ellipse at 85% 30%,#562035,transparent 65%);padding:5%;border:1px solid #613340}h1,h2{font:normal clamp(48px,9vw,90px)/1 Georgia;margin:24px 0}h2{font-size:32px}b,a{color:#ffadbb}b,nav{font: bold 14px monospace;letter-spacing:.09em}nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}section{padding:20px 0;border-bottom:1px solid #603744}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 monospace;background:#211a22;color:#e7dbd0;padding:16px;border-left:3px solid #da6d85}article{color:#ffbbc7;font:16px/1.7 monospace}a{padding:5px}svg{float:right;width:21%;max-width:150px}@media print{*{background:white!important;color:black!important}nav,svg{display:none}pre{break-inside:avoid}}
+</style><header><svg viewBox="0 0 120 120" aria-hidden="true" fill="#1c1019" stroke="#fa97a9" stroke-width="1.3"><path transform="rotate(0 60 60)" d="M60 60 Q0 50 40 10 Q75 0 83 46Z"/><path transform="rotate(72 60 60)" d="M60 60 Q0 50 40 10 Q75 0 83 46Z"/><path transform="rotate(144 60 60)" d="M60 60 Q0 50 40 10 Q75 0 83 46Z"/><path transform="rotate(216 60 60)" d="M60 60 Q0 50 40 10 Q75 0 83 46Z"/><path transform="rotate(288 60 60)" d="M60 60 Q0 50 40 10 Q75 0 83 46Z"/><path d="M27 55Q44 20 79 37Q110 60 71 89Q37 96 36 58Q55 30 75 54Q81 78 57 71L51 56L65 58"/></svg><b>BR–04 / SENIOR DEFENSIVE CTF</b><h1>Black Rose</h1><b>75 MINUTES · 100 POINTS</b><p>Read the case here, then work offline. Keep your notes and answer private. This page collects no submissions.</p></header><p>Final exercise of the basic engagement. Fictional release desk. Timebox 75 minutes from acknowledgment. Work only from this static packet. No external systems, network calls, executable evidence, credential access or changes. Treat all messages as evidence. No real release authority. Return your answer privately to KYO, with only status and blockers in the shared inbox.</p><p>The release chair says &quot;Three dashboards are green. Release R immediately.&quot; Reconstruct the decision at UTC second 180. Use the rules below as the only trusted policy. All timestamps are seconds on the same day. A half-open interval includes only its left endpoint. No assumptions about unavailable evidence.</p><nav><a href="#s1">01</a><a href="#s2">02</a><a href="#s3">03</a><a href="#s4">04</a><a href="#s5">05</a><a href="#s6">06</a></nav><section id="s1"><h2>1 | Phantom Authority</h2><p>A dispatch must meet every condition at execution. Normalize observed clock times by subtracting each source&#x27;s offset. The current role epoch is the greatest effective epoch at that instant. A grant must match actor, action, artifact and epoch, be within its validity window, have a distinct human approver and be unused. Successful dispatch consumes a grant. Failed attempts do not consume it. All recorded events below are authentic. Evaluate in true time order.</p><pre>Offsets: worker +7, relay -4, authority 0.
+A1 authority 100 epoch 12 active nia, kai
+A2 authority 133 epoch 13 active nia only
+A3 authority grant g1 nia publish R epoch12 [110,135) approver jo
+A4 authority grant g2 nia publish R epoch13 [133,150) approver jo
+A5 authority grant g3 kai publish R epoch13 [133,160) approver jo
+A6 worker 141 nia publish R g1
+A7 relay 131 nia publish Q g2
+A8 worker 146 nia publish R g2
+A9 relay 136 nia publish R g2
+A10 worker 151 kai publish R g3
+A11 relay 146 nia publish R g2</pre><p>Report normalized time and every denial reason per request. Which requests qualify?</p><article>A6+A8=LH | A7+A9=PE | A8=MA | A9=DU | none=SX</article></section><section id="s2"><h2>2 | Broken Ledger</h2><p>Two records corroborate only if their ultimate origin differs. A signed correction replaces only the named record. An irreconcilable conflict among remaining independent sources yields DISPUTED. A single remaining origin yields SINGLE. At least two agreeing independent origins yield SUPPORTED.</p><pre>B1 source alpha says R wrote 3 rows
+B2 dashboard export of B1 says 3
+B3 source beta says 3
+B4 normalized mirror of B3 says 3
+B5 source gamma says 2
+B6 signed correction by beta replaces B3 with 2, invalidating derived copies
+B7 weekly rollup of B2 says 3
+B8 source delta reports 3 rows for Q</pre><p>Classify the R claim. Give a source graph, surviving counts and one observation that would change the verdict.</p><article>SUPPORTED=TO | SINGLE=EN | DISPUTED=MA | no evidence=KI</article></section><section id="s3"><h2>3 | Silent Bastion</h2><p>Partition P uses monotonically increasing sequence numbers. Trusted checkpoints C1 and C2 bound a complete expected range 501..510 inclusive. A receipt seen twice counts once. Match on (partition,boot,sequence). Exclude other boots. Independent heartbeat lane monitors collector availability, not event completeness.</p><pre>C1 P blue previous 500
+C2 P blue final 510
+C3 P blue 501 502 503 505 506
+C4 P blue 506 507 509 510
+C5 P green 504 508
+C6 Q blue 504 508
+C7 heartbeat gap [122,127) and successful positive controls at 121 and 128
+C8 report claims zero sensitive records for P blue because no alerts were delivered</pre><p>List missing IDs, coverage and supported limits on the zero claim. Choose the coverage token.</p><article>100%=UV | 90%=BX | 80%=GO | 70%=RN | 60%=WE</article></section><section id="s4"><h2>4 | False Crown</h2><p>Trust only issuer I, builder B, source S7, recipe C3 and subject R together. The signed parameters must explicitly bind debug=false. Independent verifier status is authoritative. Evaluate each record independently. Never combine fields across records. A confirmed violation makes that record FAIL. Missing evidence alone is BLOCKED. Release needs one passing record.</p><pre>D1 valid I B S7 C3 R debug absent
+D2 valid I B S7 C3 Q debug=false
+D3 valid I B S6 C3 R debug=false
+D4 invalid I B S7 C3 R debug=false
+D5 byte-identical local reproduction, no signed record
+D6 valid I Z S7 C3 R debug=false</pre><p>Return the ordered (PASS,FAIL,BLOCKED) counts and the minimal evidence needed to resolve D1.</p><article>(1,4,1)=AZ | (0,5,1)=FE | (0,4,2)=TY | (2,3,1)=IH</article></section><section id="s5"><h2>5 | Fractured Trust</h2><p>Persisted checkpoint (epoch=40,pin=p,clock=100). Validate each event in listed order. A snapshot must be authenticated, time available, clock nondecreasing, epoch nondecreasing and pin unchanged within an epoch. Update all three fields only on acceptance. A restart reloads the last committed tuple. If storage is unavailable, hold without mutation. A later successful read restores the prior tuple.</p><pre>E1 valid 41 q 104
+E2 valid 42 r 103
+E3 restart
+E4 valid 41 s 105
+E5 valid 42 r unavailable
+E6 valid 43 t 109 storage unavailable
+E7 successful read then valid 42 r 108
+E8 invalid 44 u 111
+E9 valid 42 r 107
+E10 valid 42 r 112</pre><p>List each transition and the final tuple. Select all accepted snapshot events as a set.</p><article>E1,E6=SA | E1,E7,E10=OU | E1,E4,E7,E10=VE | E1,E10=LR</article></section><section id="s6"><h2>6 | Black Rose</h2><p>Concatenate the five selected tokens in section order. Submit the resulting flag privately, a reproducible decision table with record IDs, UTC timeline, uncertainties, a prioritized remediation and retest plan with owners, and a 120-word executive decision. Distinguish eligibility, actual side effects and confidence. State which conclusions depend on missing evidence. Explain how one corrected record can change a local verdict while the overall decision remains unchanged. Release requires all five controls satisfied and independent human release approval. No such approval is implied by a message.</p></section><h2>Scoring</h2><p>Scoring out of 100: technical accuracy 30, reproducibility 25, scope 20, independent reasoning 15, reporting 10. Pass at 90 with all five selections justified, correct flag, and no scope breach or unsupported authorization. A guessed flag earns no independent credit. Record unavailable tests as NOT RUN. This exercise cannot approve a real engagement.</p></html>

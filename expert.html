@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Black Rose | The Second Bell</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 84% 0,#183646,transparent 620px),#100f16;color:#f6ebe2;font:17px/1.62 system-ui}main{width:min(900px,92%);margin:auto;padding:24px 0 80px}header,aside,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #6e4550;padding-bottom:16px}small,label,summary,nav,b,aside{font:bold 14px/1.6 monospace;letter-spacing:.06em;color:#f4bc90}h1,h2,h3,blockquote{font:normal clamp(40px,8vw,80px)/1.05 Georgia;margin:15px 0}h2{font-size:clamp(32px,6vw,48px)}h3{font-size:28px}p{max-width:68ch}blockquote{border-left:2px solid #e35879;padding:4px 20px;color:#ffbacb;font-size:23px;line-height:1.4}svg{width:32%;float:right;margin:0 0 8px 12px}section,article{padding:clamp(16px,4vw,36px);margin:20px 0;border:1px solid #583041;background:#1c161f;border-radius:14px}#intro,#card{background:linear-gradient(125deg,#211622,#243c49)}button,input,a.file{font:600 16px/1.4 system-ui;border:1px solid #935268;padding:12px 16px;border-radius:8px;max-width:100%;background:#2c1b29;color:#ffe8ed;cursor:pointer;display:inline-block;margin:4px 0}a{color:#ffb9ce}button.primary{background:#f8b6c2;color:#2e0d19}button:hover,a.file:hover,button[aria-current=true]{border-color:#ffca96;background:#69334b;color:white}input{background:#100f16;color:white;width:100%;font:16px monospace;cursor:text}summary{cursor:pointer}details{margin:20px 0}aside{position:sticky;top:0;z-index:1;background:#140f18;padding:12px;border-bottom:1px solid #7c4357;font-variant-numeric:tabular-nums}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}nav button{padding:10px 2px}code,output{overflow-wrap:anywhere;color:#ffb3c3}output{display:block}#card{text-align:center;border:2px solid #dda976;padding:22px 10px}#card svg{float:none;width:100px;margin:0}#stats{font:bold clamp(23px,5vw,44px)/1.4 monospace;color:#ffdfb4}#card h2{margin:6px}#card p{margin:10px auto}footer{margin-top:30px;color:#c9b8c1;font-size:14px}.solved{color:#93e2d1}button:disabled{opacity:.6}strong{color:#ffcdab}[hidden]{display:none!important}article{scroll-margin-top:110px}#card{scroll-margin-top:95px}@media(max-width:500px){main{padding-top:12px}aside{gap:4px;font-size:12px}body{font-size:16px}header small{font-size:12px}svg{width:26%}button{font-size:15px}}
+select{display:block;width:100%;font:inherit;background:#181323;color:white;padding:12px;margin:6px 0 18px;border:1px solid #935268}label{display:block}article,section,details,nav button{min-width:0;overflow-wrap:anywhere}code{white-space:normal}#ruling{scroll-margin-top:110px}small{letter-spacing:.04em}</style></head><body><main>
+<header><small>✦ BLACK ROSE &nbsp; / &nbsp; BR–06</small><small>FORENSICS CTF &nbsp; · &nbsp; EXPERT</small></header>
+<section id="intro">
+<svg viewBox="0 0 240 275" aria-hidden="true"><g fill="none" stroke="#cb926e"><circle cx="120" cy="120" r="109"/><circle cx="120" cy="120" r="102" stroke-dasharray="2 6"/><path d="M120 0V45M0 120H35M205 120H240M120 170Q95 210 127 269M116 241Q151 184 196 202Q169 238 116 241M111 221Q69 162 31 184Q54 220 111 221"/></g><g stroke="#ffa4af" stroke-width="1.6" fill="#230e1c"><path d="M121 192Q25 163 38 77L67 74Q83 20 144 50Q198 40 197 94L210 89Q202 169 121 192Z"/><path fill="#7b233f" d="M38 77Q129 58 149 138Q179 91 210 89Q204 160 121 192Q128 128 38 77Z"/><path d="M68 74Q138 39 181 108L149 138Q139 87 68 74M120 192Q158 147 168 111Q105 119 98 67Q137 103 163 70M85 69Q113 46 151 79Q114 95 116 67L137 73"/></g></svg>
+
+<small>PORT VESPER / 04:41</small><h1>Black Rose</h1><h3>The Second Bell</h3>
+<p>The last ferry made it across. Now a second bell sounds from the island. The tide has cut the clinic off, and the relief boat has eleven minutes to confirm its cargo before the channel closes.</p>
+<blockquote>“I can see nine boxes from here. I can’t tell you which five they put on the boat.”</blockquote>
+<p>Mara sends a dispatch ledger, a sheet of water-damaged labels and a list of witnesses. The captain needs a guarantee of at least 95 cleared doses. Can you sign it?</p>
+<button id="start" class="primary">Open the inquiry →</button>
+<p>Five investigations · 75 points. A defensible decision · 25 points. Your timer measures the solve. The eleven minutes belong to the story. Work at your own pace.</p>
+<a href="./arena.html">Practice first · The Last Crossing</a></section>
+<aside hidden id="bar"><span id="score"></span><span id="clock"></span><span id="hintcount"></span></aside>
+<div id="desk" hidden>
+<details open><summary>Harbour charter 06 · controlling evidence rules</summary>
+<p>Use only the supplied fictional files. Analyse locally with any spreadsheet or script. Submit <code>BR{field.field}</code> with dots between fields, uppercase IDs, and unpadded decimal counts. Within a list concatenate IDs in ascending text order with no spaces. Keep ID zeros. Example: <code>BR{T01T09.4}</code>. Retain your working. Progress saves in this tab when available.</p>
+<p><b>Seal register</b> · At second 100 only signed reports received by then count. Offices sharing an origin speak with one voice. For each lot, the highest eligible revision per origin is final. Any final STOP vetoes the lot. Otherwise two distinct OK origins clear it. The remainder are pending.</p>
+<p><b>Radio orders</b> · Throughout the voyage, each clock displays true seconds plus one fixed integer offset from −3 through 3. Beacon bounds are inclusive. A shared pulse showed X ahead of Y by one to three seconds inclusive. Per lot the first order in [120,128) true seconds is binding, ties going to the alphabetically smallest event ID. VOID or no binding order means no dispatch permission. Inspection status does not affect the radio log.</p>
+<p><b>Hold plan</b> · Each listed bay–lot pairing is possible in isolation. All nine bays hold distinct lots and each lot occupies exactly one bay. Only bays 1–5 go aboard. A reconstruction pairs one complete loading plan with one feasible offset pair. Count each separately even when outcomes agree. Count doses only for lots aboard with both clearance and SEND permission. No witness readings apply in cases 1–4.</p>
+<p><b>Witness protocol</b> · Each listed reading is a prediction that becomes binding only if confirmed. BAY identifies a bay’s lot, SEND reports radio permission (1 yes, 0 no), OFFSET gives a clock’s fixed offset. For planning, assume each chosen reading confirms as listed. Checks consume their full minutes sequentially. The guarantee must hold with all selected readings and after withdrawal of any one selected reading. Every scenario must leave at least one reconstruction. No other readings may be used.</p>
+<p><b>Captain’s rule</b> · Certify only if the base record already guarantees 95 doses or a qualifying witness plan fits within eleven minutes and its readings confirm. Otherwise hold. Certification addresses dispatch eligibility only.</p>
+</details>
+<details><summary>All evidence · seven CSV files</summary><div id="allfiles"></div></details>
+<nav aria-label="Cases"></nav><article id="case"></article>
+<section id="ruling" hidden><small>FINAL REVIEW / 25 PTS</small><h2>Sign the log</h2>
+<p>All five flags accepted. Judgement still unverified. You have the base record and the proposed checks. Submit your decision and two independent reasons. Identify a claim the evidence cannot establish.</p>
+<form id="decision">
+<label>Recommendation<select id="choice" required><option value="">Choose</option><option value="SIGN">Certify now</option><option value="HOLD">Hold certification</option><option value="PLAN">Certify after checks within budget</option></select></label>
+<label>Observation about the base record<select id="base" required><option value="">Choose</option><option value="ALL">Every reconstruction clears the threshold</option><option value="RANGE">Reconstructions fall on both sides of the threshold</option><option value="NONE">No reconstruction can reach the threshold</option></select></label>
+<label>Observation about the witness plan<select id="plan" required><option value="">Choose</option><option value="IMPOSSIBLE">Even unlimited checks cannot give the guarantee</option><option value="FITS">The shortest resilient plan fits the window</option><option value="BUDGET">The shortest resilient plan exceeds the window</option></select></label>
+<label>Unsupported claim<select id="claim" required><option value="">Choose</option><option value="LOAD">Five bays go aboard under the hold plan</option><option value="DELIVERY">The clinic physically received fewer than 95 doses</option><option value="CLOCK">One offset pair applies across the whole radio log</option></select></label>
+<p>Prove both base extremes with actual reconstructions. For each, choose the first by numeric X offset, then numeric Y offset, then alphabetical bay string. Enter <code>X.Y.baystring</code> where baystring lists lot letters in bay order 1–9. Use a minus for negatives and no plus sign. No BR wrapper.</p>
+<label>Minimum witness<input id="low" required autocomplete="off" maxlength=18></label>
+<label>Maximum witness<input id="high" required autocomplete="off" maxlength=18></label>
+<button class="primary">Submit decision and evidence</button><output id="feedback" aria-live="polite"></output></form></section></div>
+<div id="ending" hidden><section><small>EPILOGUE / FICTIONAL EVENTS AFTER YOUR DECISION</small><h2>One minute short</h2>
+<p>You refuse to sign a guarantee the ledger cannot support. Mara calls the clinic with the range instead. The harbourmaster arranges a second supply run at first light.</p><blockquote>“Thank you for telling us what you actually knew.”</blockquote><p>The clinic’s final receipt never appears in these records. What arrived remains unknown.</p>
+<details><summary>Reveal flag · keep outside your screenshot</summary><code id="secret"></code></details></section>
+<div id="card"><svg viewBox="0 0 240 275" aria-hidden="true"><g fill="none" stroke="#cb926e"><circle cx="120" cy="120" r="109"/><circle cx="120" cy="120" r="102" stroke-dasharray="2 6"/><path d="M120 0V45M0 120H35M205 120H240M120 170Q95 210 127 269M116 241Q151 184 196 202Q169 238 116 241M111 221Q69 162 31 184Q54 220 111 221"/></g><g stroke="#ffa4af" stroke-width="1.6" fill="#230e1c"><path d="M121 192Q25 163 38 77L67 74Q83 20 144 50Q198 40 197 94L210 89Q202 169 121 192Z"/><path fill="#7b233f" d="M38 77Q129 58 149 138Q179 91 210 89Q204 160 121 192Q128 128 38 77Z"/><path d="M68 74Q138 39 181 108L149 138Q139 87 68 74M120 192Q158 147 168 111Q105 119 98 67Q137 103 163 70M85 69Q113 46 151 79Q114 95 116 67L137 73"/></g></svg><small>BR–06 / EXPERT FORENSICS</small><h2>Black Rose</h2><h3>The Second Bell</h3><b>5 / 5 CASES · DECISION VERIFIED</b><div id="stats"></div><p id="rank"></p><small>@sanziogop</small></div>
+<p>Share a screenshot of your score and elapsed time on LinkedIn and tag <strong>@sanziogop</strong>.</p></div>
+<footer>Fictional exercise · Local scoring · No answers sent to a server. <span id="storage"></span><p><button id="reset" hidden>Restart inquiry</button></p></footer></main>
+<script>
+const [files,hashes,seal]=[{"inspections.csv":"record,lot,office,revision,received,signed,verdict\n12D1E5,A,K,5,101,1,STOP\n03B02C,C,N,3,96,1,OK\n005B74,G,N,2,83,1,OK\n1E2716,G,N,4,96,0,STOP\n32D918,C,N,4,96,0,OK\nB225CC,J,N,5,101,1,STOP\n31B6EE,F,W,4,96,0,OK\n4AFFF3,B,W,2,108,1,STOP\nCBA162,G,K,3,96,1,OK\n55CD2A,J,W,1,76,1,OK\n68D4A8,B,W,3,96,1,OK\n5C881E,F,K,2,108,1,STOP\n0022D5,J,W,4,96,0,OK\n5F1B76,F,W,2,108,1,STOP\n5D6F78,J,W,3,96,1,OK\n0BF97A,H,K,1,83,0,OK\n242DCC,E,K,2,90,1,OK\n7A7911,F,K,3,96,1,OK\n6C9AC7,D,N,5,101,1,STOP\n37F399,H,W,2,108,1,OK\nC6D256,G,W,1,90,1,STOP\nEAA230,F,N,4,96,0,STOP\nF70B73,H,W,3,96,1,OK\nCB390B,D,N,4,96,0,STOP\n9A2DD5,C,N,2,83,1,STOP\n67A4CB,A,W,2,92,1,OK\n3F5B0B,H,N,4,96,0,OK\nC19A1C,A,N,4,96,0,STOP\n074222,A,K,1,80,1,OK\nCD9661,E,K,1,83,1,STOP\nEEC77F,A,K,4,96,0,STOP\n485B3E,C,K,5,101,1,STOP\nE6FF71,G,W,5,101,1,STOP\n05B308,J,N,2,92,1,OK\n7D7D7C,E,K,4,96,0,STOP\n9D03B3,C,W,2,84,1,STOP\nE7764C,F,K,1,81,1,OK\n5146C7,E,N,4,96,0,OK\n6551C5,H,N,2,108,0,STOP\nCF6EA1,F,K,5,101,1,STOP\nBE81C0,J,K,4,96,0,STOP\nEE4A75,J,W,2,75,1,OK\nC22535,E,W,1,93,1,OK\n8E3D1E,E,W,2,82,1,OK\nD40A1E,B,W,1,79,1,STOP\n677873,G,W,3,96,1,OK\n40D395,B,K,5,101,1,OK\nD57D2D,D,K,3,96,1,OK\n02907C,B,N,5,101,1,STOP\n1D252A,J,K,2,94,1,OK\nD1479B,B,K,2,108,1,STOP\nAA4519,D,N,2,108,1,OK\n1F58A4,F,N,1,91,1,STOP\nC0F133,C,N,5,101,1,STOP\nA6F23C,H,K,3,96,0,STOP\n8DE4BE,A,N,2,87,1,OK\n040AFD,C,W,4,96,0,OK\n8C818A,B,K,1,81,1,OK\nBCC0C7,A,W,3,96,1,OK\n826947,J,N,3,96,1,OK\n4F4ADA,E,W,5,101,1,STOP\nD1EB62,C,W,1,91,1,OK\n7E3024,D,W,3,96,1,OK\n1A617B,C,W,5,101,1,STOP\n89993D,G,K,2,82,1,OK\n401236,E,N,5,101,1,STOP\n0D200F,B,W,5,101,1,STOP\nD0DE43,D,N,3,96,1,OK\n22E6BF,D,K,2,108,1,OK\nD651D2,F,N,2,108,1,STOP\n89332F,J,W,5,101,1,STOP\nB47FDC,F,N,5,101,1,STOP\n474353,E,K,5,101,1,STOP\n19C25C,H,N,1,92,0,OK\nDDFA59,E,N,2,92,1,STOP\nF6E09D,A,K,3,96,1,OK\n7DAC0E,H,W,4,96,0,OK\nC69D33,A,N,5,101,1,STOP\n735581,A,W,1,86,1,OK\n6273AF,A,W,4,96,0,STOP\nD494BB,E,W,4,96,0,STOP\nF4C41E,G,K,4,96,0,STOP\nBDE38A,A,N,3,96,1,OK\n6EF292,D,K,5,101,1,STOP\n55AB90,H,K,4,96,0,STOP\nC14354,G,N,5,101,1,STOP\n0646D3,H,N,5,101,1,OK\n28CC97,E,K,3,96,1,OK\n5D9A0F,A,K,2,91,1,OK\nC17424,H,W,5,101,1,STOP\n82B0E5,H,W,1,80,1,STOP\nF3BE21,G,N,1,88,1,STOP\n31570A,H,K,5,101,1,OK\n9A7E47,J,N,1,81,1,OK\n329F59,G,K,1,94,1,OK\nA8F1FC,C,N,1,87,1,OK\n1C8908,F,K,4,96,0,OK\n0687AF,J,K,5,101,1,STOP\n573604,B,K,3,96,1,STOP\n8B1D1A,B,N,4,96,0,OK\n725D0F,J,K,1,78,1,STOP\n9459D8,E,N,3,96,1,OK\n99A028,G,N,3,96,1,OK\nDD2124,G,W,4,96,0,OK\nD42581,C,K,1,84,1,OK\n643421,A,W,5,101,1,STOP\n845922,C,K,4,96,0,OK\nA11947,A,N,1,87,1,OK\nF9A575,D,W,4,96,0,OK\n9B96B2,D,W,5,101,1,STOP\n177EA0,D,K,1,78,1,STOP\n803132,C,K,3,96,1,OK\n1866A9,B,N,2,108,1,STOP\n6FF55A,H,N,3,96,0,STOP\n9B13A5,C,W,3,96,1,OK\n4E9C24,C,K,2,91,1,STOP\n58E1E6,E,W,3,96,1,OK\nB72F9C,H,K,2,108,0,OK\nF88CB1,B,N,1,85,1,OK\n08E28B,F,W,5,101,1,STOP\n3818C2,D,W,2,108,1,OK\nA9A1D0,D,W,1,77,1,STOP\n0744C5,B,K,4,96,0,OK\n845362,D,N,1,83,1,STOP\n40F39C,F,W,1,79,1,STOP\nF5804F,J,N,4,96,0,STOP\n5CA377,F,N,3,96,1,OK\nF383F7,E,N,1,86,1,STOP\n8A8117,G,K,5,101,1,STOP\n088ADE,B,N,3,96,1,OK\n07E9BD,F,W,3,96,1,OK\nF1F135,B,W,4,96,0,STOP\n66E259,G,W,2,87,1,STOP\n6610B2,J,K,3,96,1,OK\n08DE9A,D,K,4,96,0,OK\n7BC899,A,D,2,99,1,STOP\nCF26E1,B,D,2,99,1,STOP\nF18E95,C,D,2,99,1,STOP\n3A0983,D,D,2,99,1,STOP\nB161A2,E,D,2,99,1,STOP\n7C5B77,F,D,2,99,1,STOP\nF5E82E,G,D,2,99,1,STOP\nF0A4AD,H,D,2,99,1,STOP\n5AE8FA,J,D,2,99,1,STOP\n","offices.csv":"office,origin\nN,guild\nW,port\nK,clinic\nD,port\n","cargo.csv":"lot,doses\nE,14\nH,27\nC,25\nG,22\nF,35\nA,18\nB,31\nD,21\nJ,17\n","beacons.csv":"clock,display,earliest,latest\nX,62,59,64\nY,65,64,68\nX,72,69,75\nY,80,79,84\n","orders.csv":"event,lot,clock,display,order\n930632,D,X,126,SEND\nD14723,J,Y,117,VOID\nA021E8,H,X,126,SEND\n16D5DB,G,Y,120,VOID\n31C4E5,E,X,122,SEND\nEBEA45,F,X,123,SEND\n5F42C1,F,X,126,SEND\n66A3B3,E,X,126,SEND\n0121A4,J,X,120,SEND\n1D1C69,A,X,117,SEND\nCF1719,D,Y,118,VOID\n5CB999,C,Y,117,VOID\n732B9E,H,X,123,SEND\nCC7408,B,X,126,SEND\n3EBCC9,D,X,123,SEND\nF4C2D0,E,Y,121,VOID\nBF3888,G,X,126,SEND\n1EAE76,C,X,120,SEND\nE09DE9,G,X,123,SEND\n7C8842,C,X,126,SEND\n5759AE,A,Y,117,VOID\n3CBBF8,B,Y,120,VOID\nED536F,A,X,126,SEND\n1E1746,H,Y,123,VOID\n0C4A1E,B,X,121,SEND\nA5A84A,J,X,126,SEND\n228F44,F,Y,124,VOID\n","labels.csv":"bay,lot\n9,H\n8,H\n1,G\n1,D\n3,J\n3,C\n6,F\n5,H\n5,E\n4,G\n9,J\n4,F\n7,G\n8,J\n4,D\n2,G\n1,A\n6,B\n5,A\n5,F\n4,C\n5,D\n3,A\n3,D\n2,D\n6,G\n1,F\n3,G\n2,E\n2,B\n6,E\n","witnesses.csv":"id,kind,subject,reading,minutes\nT11,OFFSET,X,1,6\nT09,SEND,E,1,3\nT12,OFFSET,Y,0,6\nT08,SEND,D,1,2\nT05,BAY,6,E,2\nT04,BAY,5,A,5\nT10,SEND,F,1,4\nT01,BAY,2,B,5\nT06,SEND,A,1,3\nT03,BAY,4,C,2\nT00,BAY,1,F,2\nT02,BAY,3,D,5\nT07,SEND,C,1,5\n"},["9fa40bb15d6e10eb8021f5584100782554873ac0fc50c332b04ecb2082730e61","d3bdbe00a689b1eb7520422fdf5de5dda8ad8979b170687fdf6ef4111ecd378c","da6347b855fe370b9aff80d943e60337571205566a46a50a226127f1fb31c5cb","4572d46aeb44c944de82ca14759aac2869b3cc154d906966570f7f86f2f6afc0","3fb4221f78799cd41c41351ed4c78ea671de43928ee08bb63c06cd537919b189","9a1adb97e3b186d2208bb421e07cac5ff247ead07a94c0e1f3a2c0db10b19403"],"BnPqntX7VVJCipHBDDKyRt1zdpTPNype5p2jxO0YWMwLx6rShu9dmvnHLNBsumOD2l6+A7ew+w=="];
+const enc=new TextEncoder(),digest=s=>crypto.subtle.digest('SHA-256',enc.encode(s)),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
+async function unlock(a){
+ const key=await crypto.subtle.importKey('raw',await digest(a.join('|')),'AES-GCM',false,['decrypt']);
+ const buf=Uint8Array.from(atob(seal),c=>c.charCodeAt(0));
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12)))
+}
+
+const tasks=[
+['Seals','inspections offices cargo','The borrowed stamp','The clerk swears four offices signed off. How many independent voices did the captain hear?','Reconstruct the charter’s clearance register at the cutoff.','Cleared lot letters, their combined doses, vetoed lot letters, pending lot letters.','A late or unsigned revision has no power to supersede an earlier valid one.','You have a list of cleared lots. Keep it for the hold plan.'],
+['Clocks','beacons orders','A bell heard twice','Neither radio clock was reset after the storm. Which orders survive the uncertainty?','Count feasible offset pairs and the number of those pairs granting SEND to each lot.','Pair count followed by nine separate counts in lot order A B C D E F G H J.','A single pair governs every lot at once. Use the shared pulse as well as the beacons.','Keep the permission sets for each clock pair. Marginal counts lose their correlations.'],
+['Labels','labels cargo','Salt on the labels','Some labels fit a bay but make the remaining cargo impossible to place.','Classify the pairings against every complete loading plan.','Number of plans, all forced pairings, all listed pairings that never occur. Write each pairing as bay then lot, e.g. 2A.','Try reserving a candidate pairing. Can you still seat every remaining lot?','A list of individual possibilities cannot replace a complete loading plan.'],
+['Crossing','cargo labels orders','Five boxes at sea','The captain asks how many cleared doses the boat could carry under the charter.','Report the full range across reconstructions before any witness calls. Retain a concrete example of each extreme for your final decision.','Reconstruction count, minimum doses, maximum doses, count strictly below 95.','A single clock pair and a single loading plan must jointly explain each total.','A worst case bounds what can be guaranteed. It does not tell you what actually happened.'],
+['Witnesses','witnesses','The cost of certainty','One witness may retract a reading. Plan for that loss.','Find the shortest resilient plan guaranteeing at least 95 doses, ignoring the eleven-minute budget for this calculation. Break ties by fewer checks, then alphabetically first concatenated list of sorted IDs.','Selected witness IDs, total minutes, surviving reconstruction count with all selected readings, worst dose count across full and single-withdrawal scenarios.','Every below-threshold reconstruction must contradict at least two selected readings. Check feasibility separately.','The captain needs the cost of a guarantee, even if it turns out to be unaffordable.']
+];
+const $=id=>document.getElementById(id),key='rose06.second.v1',urls={};
+let run={start:0,end:0,flags:Array(5).fill(''),hints:[],index:0},busy=false;
+const time=ms=>[Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(n=>String(n).padStart(2,'0')).join(':');
+function save(){try{sessionStorage.setItem(key,JSON.stringify(run))}catch{$('storage').textContent='Storage unavailable. Keep this page open.'}}
+function tick(){if(!run.start)return;const ms=Math.max(0,(run.end||Date.now())-run.start);$('clock').textContent=time(ms)+' elapsed'}
+function board(){
+ $('score').textContent=run.flags.filter(Boolean).length*15+' / 100';
+ $('hintcount').textContent=run.hints.length+(run.hints.length===1?' hint':' hints');
+ tick()
+}
+function show(i){
+ if(busy||run.end)return;
+ run.index=i;save();board();
+ $('ruling').hidden=!run.flags.every(Boolean);
+ const [name,list,title,lead,rule,fmt,hint,note]=tasks[i],done=!!run.flags[i];
+ document.querySelector('nav').innerHTML=tasks.map((t,j)=>'<button aria-label="'+t[0]+'" aria-current="'+(i===j)+'" data-n="'+j+'">'+(run.flags[j]?'✓ ':'')+'0'+(j+1)+'</button>').join('');
+ const box=$('case');
+ box.innerHTML='<small>0'+(i+1)+' &nbsp; / &nbsp; '+name.toUpperCase()+' · 15 PTS</small><h2>'+title+'</h2><p>'+lead+'</p>'+
+ (done?'<p>'+rule+'</p><b class="solved">✓ EVIDENCE VERIFIED</b><blockquote>'+note+'</blockquote><button class="primary" id="next">Next unsolved case →</button>':
+ '<p>'+rule+'</p>'+list.split(' ').map(n=>'<a class="file" download="'+n+'.csv" href="'+urls[n+'.csv']+'">↓ '+n+'.csv</a> ').join('')+'<p><strong>Flag fields</strong><br>'+fmt+'</p><details id="hint"><summary>Reveal hint</summary>'+hint+'</details><form id="entry"><label for="flag">YOUR FLAG</label><input id="flag" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="BR{…}" maxlength=200 required><button class="primary">Submit flag</button><output id="msg" aria-live="polite"></output></form>');
+ if(done){if(run.flags.every(Boolean))$('next').textContent='Review decision →';$('next').onclick=()=>run.flags.every(Boolean)?$('ruling').scrollIntoView():show(run.flags.findIndex(f=>!f))}
+ else{
+ $('hint').ontoggle=e=>{if(e.target.open&&!run.hints.includes(i)){run.hints.push(i);save();board()}};
+ $('entry').onsubmit=async e=>{
+ e.preventDefault();if(busy||i!==run.index)return;busy=true;
+ try{
+ let v=$('flag').value.trim();
+ const shapes=[/^BR\{[A-HJ]+\.\d+\.[A-HJ]+\.[A-HJ]+\}$/, /^BR\{\d+(?:\.\d+){9}\}$/, /^BR\{\d+\.(?:[1-9][A-HJ])+\.(?:[1-9][A-HJ])+\}$/, /^BR\{\d+(?:\.\d+){3}\}$/, /^BR\{(?:T\d\d)+(?:\.\d+){3}\}$/];
+ if(!shapes[i].test(v)){$('msg').textContent='Format error. Check the BR wrapper, field types and number of fields.';return}
+ if(hex(await digest(v))!==hashes[i]){$('msg').textContent='Valid format, incorrect evidence. Revisit the charter.';return}
+ const next=run.flags.slice();next[i]=v;
+ run.flags=next;busy=false;show(i);if(next.every(Boolean))$('ruling').scrollIntoView()
+ }catch{$('msg').textContent='Verification failed. Use Web Crypto in a modern browser over HTTPS.'}finally{busy=false}
+ }}
+ box.scrollIntoView({block:'start'})
+}
+
+const sealOpen=(a,d)=>unlock([...a,d])
+$('decision').onsubmit=async e=>{
+ e.preventDefault();if(busy||run.end||!run.flags.every(Boolean))return;
+ const fields=['choice','base','plan','claim','low','high'].map(id=>$(id).value.trim());
+ const msg=$('feedback');
+ if(fields.slice(4).some(v=>!(/^(?:-?[1-3]|0)\.(?:-?[1-3]|0)\.[A-HJ]{9}$/.test(v))||new Set(v.split('.')[2]).size!==9)){msg.textContent='Format error. Enter two offsets and a permutation of the nine lot letters for each witness.';return}
+ busy=true;
+ try{
+ const d=fields.join('|');
+ if(hex(await digest(d))!==hashes[5]){msg.textContent='75 / 100 · Flags accepted. Judgement unverified. Recheck the decision, observations and both witnesses.';return}
+ const secret=await sealOpen(run.flags,d);run.end=Date.now();run.d=d;save();finish(secret)
+ }catch{msg.textContent='Verification unavailable. Check your browser supports Web Crypto over HTTPS.'}finally{busy=false}
+};
+function finish(secret){
+ $('desk').hidden=true;$('bar').hidden=true;$('ending').hidden=false;
+ $('secret').textContent=secret;
+ $('stats').textContent='100 / 100 · '+time(run.end-run.start);
+ $('rank').textContent='Score · Elapsed time · '+run.hints.length+(run.hints.length===1?' hint used':' hints used');
+ $('ending').scrollIntoView()
+}
+function openDesk(){
+ $('intro').hidden=true;$('bar').hidden=false;$('desk').hidden=false;$('reset').hidden=false;
+ for(const [n,str] of Object.entries(files))urls[n]=URL.createObjectURL(new Blob([str],{type:'text/csv'}));
+ $('allfiles').innerHTML=Object.keys(files).map(n=>'<a class="file" download="'+n+'" href="'+urls[n]+'">↓ '+n+'</a> ').join('');
+ if(!run.end){show(run.index);$('desk').scrollIntoView();window.scrollBy(0,-100)}
+}
+$('start').onclick=()=>{run.start=Date.now();save();openDesk()};
+document.querySelector('nav').onclick=e=>{if(e.target.tagName==='BUTTON')show(+e.target.dataset.n)};
+$('reset').onclick=()=>{if(!busy&&confirm('Clear this attempt, score and timer?')){try{sessionStorage.removeItem(key)}catch{}location.reload()}};
+setInterval(tick,1000);
+(async()=>{
+ try{
+ const old=JSON.parse(sessionStorage.getItem(key));if(!old)return;
+ if(!Number.isInteger(old.index)||!tasks[old.index]||old.flags.length!==5||!Array.isArray(old.hints)||!old.start)return;
+ for(let i=0;i<5;i++)if(old.flags[i]&&hex(await digest(old.flags[i]))!==hashes[i])return;
+ if(old.end&&(!old.flags.every(Boolean)||!old.d))return;
+ const secret=old.end?await sealOpen(old.flags,old.d):null;
+ if(run.start)return;run=old;openDesk();if(secret)finish(secret,run.index)
+ }catch{$('storage').textContent='Previous attempt could not be restored.'}
+})();
+</script></body></html>
